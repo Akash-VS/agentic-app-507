@@ -1,0 +1,301 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f5f8fc;
+  color: #222;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(58,123,213,0.15), transparent 70%);
+  top: -200px;
+  right: -200px;
+  filter: blur(80px);
+  z-index: 0;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+/* ========================= */
+/* Animated Moving Border */
+/* ========================= */
+
+.page-frame {
+  position: fixed;
+  inset: 20px;
+  border-radius: 30px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.page-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+  padding: 2px;
+  background: linear-gradient(
+    90deg,
+    #000000,
+    #333333,
+    #000000
+  );
+  background-size: 300% 300%;
+  animation: borderMove 6s linear infinite;
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  box-shadow: 0 0 25px rgba(58,123,213,0.4);
+}
+
+@keyframes borderMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+/* ========================= */
+/* Navbar */
+/* ========================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 10%; /* Reduced padding to pull everything up */
+  position: relative;
+  z-index: 2;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #3a7bd5, #00d2ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.nav-links a {
+  margin-left: 20px;
+  padding: 10px 22px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  box-shadow: 0 0 20px rgba(58,123,213,0.6);
+  transform: translateY(-3px);
+}
+
+/* ========================= */
+/* Hero */
+/* ========================= */
+
+.hero {
+  /* Removed min-height: 100vh; to kill the huge bottom gap */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; 
+  align-items: center;
+  padding-top: 20px; /* Tightened the space under the navbar */
+  padding-bottom: 40px; /* Modest spacing before the next section */
+  gap: 20px; 
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: 4.2rem;
+  margin-top: 0;
+  background: linear-gradient(90deg, #3a7bd5, #00d2ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeUp 1.2s ease forwards;
+}
+
+.hero p {
+  max-width: 600px;
+  opacity: 0.7;
+}
+
+.hero-animation {
+  width: 320px;
+  margin: 10px 0;
+  animation: float 6s ease-in-out infinite;
+}
+
+/* ========================= */
+/* Button */
+/* ========================= */
+
+.primary-btn {
+  padding: 14px 40px;
+  border-radius: 40px;
+  border: none;
+  background: #e6e6e6;
+  box-shadow:
+    8px 8px 16px #cfcfcf,
+    -8px -8px 16px #ffffff;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.primary-btn:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 25px rgba(58,123,213,0.5);
+}
+
+/* ========================= */
+/* Sections */
+/* ========================= */
+
+.glass-section {
+  width: 75%;
+  margin: 40px auto; /* Reduced this heavily from 120px to close the gap */
+  padding: 60px;
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(20px);
+  border-radius: 30px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 40px;
+  margin-top: 50px;
+}
+
+.glass-card {
+  padding: 40px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 24px;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.08);
+  transition: 0.4s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-12px);
+}
+
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+.final {
+  text-align: center;
+  padding: 80px 0; /* Reduced padding here too */
+  position: relative;
+  z-index: 2;
+}
+
+/* ========================= */
+/* Animations */
+/* ========================= */
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================= */
+/* Cursor Glow */
+/* ========================= */
+
+.cursor-glow {
+  position: fixed;
+  width: 80px; /* Reduced to make it smaller as requested */
+  height: 80px; /* Reduced to make it smaller as requested */
+  background: radial-gradient(circle, rgba(58,123,213,0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+}
+
+/* ========================= */
+/* Responsive */
+/* ========================= */
+
+@media(max-width:768px) {
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+}
+.final {
+  text-align: center;
+  padding: 0 0 60px 0; /* Reduced top padding to 0 */
+  margin-top: -10px; /* Pulls the entire block up closer to the section above */
+  position: relative;
+  z-index: 2;
+}
+
+.final h2 {
+  margin-top: 0; /* Strips away the browser's default invisible spacing */
+  margin-bottom: 10px; /* Keeps a little space between the title and the paragraph */
+}
+.hero .primary-btn {
+  margin-top: 40px; /* Pushes the button down. Increase this number to push it lower! */
+}
+.final .primary-btn {
+  margin-top: 30px; /* Pushes the Start Now button down. Increase to push it lower! */
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.glass-section:empty {
+  display: none;
+}

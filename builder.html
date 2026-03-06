@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Builder Workspace</title>
+  <link rel="stylesheet" href="builder.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <nav class="top-nav">
+    <div class="nav-left">
+  <button class="nav-btn" onclick="window.location.href='index.html'">
+    <i class="fa-solid fa-border-all"></i> Home
+  </button>
+</div>
+    <div class="nav-center">
+      <div class="project-selector">
+        <span class="status-dot"></span> Akash's Project <i class="fa-solid fa-chevron-down"></i>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="avatar">A</div>
+    </div>
+  </nav>
+
+  <div class="workspace">
+    
+    <main class="chat-area">
+      <div class="hero-text">
+        <h1>Where ideas become reality</h1>
+        <p>Build fully functional apps and websites through simple conversations</p>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-tabs">
+          <button class="active"><i class="fa-solid fa-layer-group"></i> Full Stack App</button>
+        </div>
+        
+        <textarea placeholder="Type your app idea and I'll build it for you..."></textarea>
+        
+        <div class="prompt-toolbar">
+          <div class="tools-left"></div>
+          <div class="tools-right">
+            <button class="send-btn"><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="suggestions">
+        <button><i class="fa-solid fa-robot"></i> Idea <span class="badge">New</span></button>
+        <button><i class="fa-solid fa-user-group"></i> Code</button>
+        <button><i class="fa-solid fa-bug"></i> Error</button>
+      </div>
+    </main>
+
+    <aside class="agent-panel" id="agentPanel">
+      <button class="toggle-panel-btn" id="toggleBtn">
+        <i class="fa-solid fa-chevron-right" id="toggleIcon"></i>
+      </button>
+
+      <div class="panel-content">
+        <div class="panel-header">
+          <h3><i class="fa-solid fa-bug-slash"></i> Advanced Debug Agent</h3>
+          <span class="status">Online</span>
+        </div>
+        
+        <div class="panel-body">
+          <div class="agent-message">
+            <p>I am monitoring your environment. I will use 3 parallel LLMs to cross-check any errors you encounter.</p>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <div class="agent-input-box">
+            <button class="upload-btn" title="Upload Screenshot" onclick="document.getElementById('imageUpload').click()">
+              <i class="fa-solid fa-image"></i>
+            </button>
+            <input type="file" id="imageUpload" style="display: none;" accept="image/*" />
+            
+            <input type="text" id="agentTextInput" placeholder="Paste error or describe..." />
+            <button class="send-agent-btn">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="builder.js"></script>
+</body>
+</html>

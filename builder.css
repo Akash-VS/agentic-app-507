@@ -1,0 +1,452 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background-color: #f5f8fc; 
+  color: #222;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(58,123,213,0.15), transparent 70%);
+  top: -200px;
+  right: -200px;
+  filter: blur(80px);
+  z-index: -1;
+}
+
+/* --- Top Navigation --- */
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 24px;
+  background: transparent;
+  z-index: 10;
+}
+
+.nav-btn, .project-selector {
+  background: #fff;
+  color: #222;
+  /* Curved Black Border as requested */
+  border: 2px solid #000;
+  padding: 8px 20px;
+  border-radius: 30px; 
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover, .project-selector:hover {
+  background: #f0f4f8;
+  transform: translateY(-2px);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #2ecc71;
+  border-radius: 50%;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  background: #3a7bd5;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+
+/* --- Main Workspace Layout --- */
+.workspace {
+  display: flex;
+  flex: 1;
+  height: calc(100vh - 65px);
+}
+
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+/* --- Hero Text --- */
+.hero-text {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.hero-text h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, #3a7bd5, #00d2ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-text p {
+  color: #555;
+  font-size: 1.1rem;
+}
+
+/* --- Prompt Input Box --- */
+.prompt-box {
+  width: 100%;
+  max-width: 800px;
+  background: #fff;
+  /* Curved Black Border as requested */
+  border: 2px solid #000;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.prompt-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  padding-bottom: 10px;
+}
+
+.prompt-tabs button {
+  background: none;
+  border: none;
+  color: #888;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.prompt-tabs button.active {
+  background: #f0f4f8;
+  color: #3a7bd5;
+}
+
+.prompt-box textarea {
+  width: 100%;
+  height: 80px;
+  background: transparent;
+  border: none;
+  color: #222;
+  font-size: 16px;
+  resize: none;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.prompt-box textarea::placeholder {
+  color: #a0a0a0;
+}
+
+.prompt-toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.send-btn {
+  background: #222;
+  color: #fff;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.send-btn:hover {
+  background: #3a7bd5;
+}
+
+/* --- Suggestions --- */
+.suggestions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.suggestions button {
+  background: #fff;
+  border: 2px solid #000;
+  color: #222;
+  padding: 8px 20px;
+  border-radius: 30px; 
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.suggestions button:hover {
+  transform: translateY(-3px);
+}
+
+.badge {
+  background: #ff416c;
+  color: white;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  margin-left: 5px;
+}
+
+/* --- Right Side Agent Panel (Floating) --- */
+.agent-panel {
+  width: 350px; 
+  background: #fff;
+  /* Curved Black Border & Floating look */
+  border: 2px solid #000;
+  border-radius: 24px;
+  margin: 20px 20px 20px 0; /* Creates the space so it floats! */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease, margin 0.3s ease, border 0.3s ease;
+}
+
+.agent-panel.collapsed {
+  width: 0px; 
+  margin: 20px 0;
+  border: none;
+}
+
+.panel-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 346px; /* Slightly less than parent to fit in border */
+  opacity: 1;
+  transition: opacity 0.2s;
+  padding: 20px;
+}
+
+.agent-panel.collapsed .panel-content {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.panel-header h3 {
+  font-size: 15px;
+  color: #222;
+  font-weight: 700;
+}
+
+.status {
+  font-size: 12px;
+  color: #2ecc71;
+  font-weight: 600;
+}
+
+.panel-body {
+  flex: 1; /* Pushes the input box to the bottom */
+  overflow-y: auto;
+}
+
+.agent-message {
+  background: #f5f8fc;
+  border: 1px solid #eaeaea;
+  padding: 15px;
+  border-radius: 16px;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* --- NEW: Agent Input Box (Screenshot + Text) --- */
+.panel-footer {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.agent-input-box {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 2px solid #000; /* Curved black border for input too! */
+  border-radius: 20px;
+  padding: 5px 10px;
+}
+
+.agent-input-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  padding: 8px;
+  color: #222;
+  font-size: 13px;
+}
+
+.upload-btn, .send-agent-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #555;
+  font-size: 16px;
+  padding: 5px;
+  transition: 0.2s;
+}
+
+.upload-btn:hover, .send-agent-btn:hover {
+  color: #3a7bd5;
+}
+
+/* Minimize/Maximize Button */
+.toggle-panel-btn {
+  position: absolute;
+  left: -20px; 
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  background: #fff;
+  border: 2px solid #000;
+  color: #222;
+  border-radius: 50%; 
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s ease;
+}
+
+.toggle-panel-btn:hover {
+  background: #f5f8fc;
+  color: #3a7bd5;
+}
+.markdown-output {
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.markdown-output h1,
+.markdown-output h2,
+.markdown-output h3 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #22D3EE;
+}
+
+.markdown-output p {
+  margin-bottom: 12px;
+}
+
+.markdown-output ul {
+  margin-left: 20px;
+  margin-bottom: 15px;
+}
+
+.markdown-output code {
+  background: rgba(255,255,255,0.1);
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+
+.markdown-output pre {
+  background: rgba(0,0,0,0.4);
+  padding: 15px;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+/* --- Main Workspace Layout --- */
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* Changed from 'center' so top messages don't get hidden */
+  padding: 40px 40px 80px 40px;
+  overflow-y: auto; /* THIS ADDS THE SCROLLBAR */
+  scroll-behavior: smooth; /* Smooth scrolling animation */
+}
+
+/* Custom Scrollbar for a premium look */
+.chat-area::-webkit-scrollbar {
+  width: 8px;
+}
+.chat-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-area::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+.chat-area::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* --- Hero Text --- */
+.hero-text {
+  text-align: center;
+  margin-top: auto; /* Pushes text down so it stays centered when the screen is empty */
+  margin-bottom: 40px;
+}
+
+.hero-text h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, #3a7bd5, #00d2ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-text p {
+  color: #555;
+  font-size: 1.1rem;
+}
+
+/* --- Suggestion Pills --- */
+.suggestions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  margin-bottom: auto; /* Pushes pills up so they stay centered when the screen is empty */
+}
